@@ -1,0 +1,16 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check README exists and has no placeholders
+        run: |
+          test -s README.md
+          ! grep -Eiq 'your-profile|your-channel|your\.email@example\.com|Syed Mehedi' README.md
